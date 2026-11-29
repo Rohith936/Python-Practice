@@ -17,3 +17,90 @@ def increment_right():
 increment_right()
 print(count)
 '''
+#29_11_2026
+'''
+x=5
+big=100_000_000
+negative=-42
+huge=2**100
+print(type(x))
+pi=3.14159
+print(int(pi))
+sci=2.5e3
+tiny=1.5e-4
+print(type(pi))
+print(tiny)
+z=2+3j
+print(z.real)
+print(z.imag)
+print(type(z))
+
+s="rohith"
+print(s[0])
+print(s[-1])
+print(s[0:3])
+print(len(s))
+
+first='Asha'
+last='Rao'
+print(first+' '+last)
+print(first*3)
+print('sha' in first)
+print(first.upper())
+print(first.lower())
+print(' hi '.strip())
+print(first.split())
+print(list(first))
+print(first.replace('s','a'))
+a=list(map(int,input("enter numbers into list").split(',')))
+print(a)
+print(True==False)
+print(bool)
+print(bool(''))
+print(bool([]))
+def do_nothing():
+    pass
+print(do_nothing())
+'''
+#collection -> basics
+'''
+fruits=["apple","banana","cherry"]
+print(fruits[0])
+fruits.append("date")
+print(type(fruits))
+
+point=(10,20)
+print(point[0])
+print(type(point))
+
+colors={'red','green','blue','red'}
+print(colors)
+print('red' in colors)
+print(type(colors))
+
+student={'name':'Asha','Age':20}
+print(student['name'])
+student['grade']='A'
+print(type(student))
+
+a=input()
+b={}
+for i in a:
+    if i in b:
+        b[i]+=1
+    else:
+        b[i]=1
+print(b)
+
+x=42
+print(type(x))
+print(type(x)==int)
+print(isinstance(x,int))
+print(isinstance(x,float))
+print(isinstance(x,(int,float)))
+
+#type conversion is used for convert the types
+#implicit conversion means python automatically converts wjile doing operatons in it
+result=5+2.0 #int +float
+print(result) #float
+'''
