@@ -104,3 +104,43 @@ print(isinstance(x,(int,float)))
 result=5+2.0 #int +float
 print(result) #float
 '''
+#NUMBERS AND STRINGS
+'''
+population=1_400_000_000
+print(population)
+hex_val=0x_FF
+print(hex_val)
+#octal -> 0o, binary -> 0b, hexadecimal -> 0x
+b=0b1010
+o=0o17
+h=0xFF
+print(b,o,h)
+
+print(round(3.14159,2))
+print(round(1890,-3))
+
+#absolute value
+a=0.1+0.2
+print(a==0.3)
+print(a)
+print(abs(a-0.3)<1e-30)
+print(abs(a-0.3)<1e-9)
+print(abs(-7)<7)
+print(1e-9<0)
+print(int(float("42.5")))
+
+print(bin(101))
+print(hex(101))
+print(oct(101))
+print(int('101',2))
+print(int('ff',16))
+print(int('17',8))
+
+raw = input("Enter your age: ")
+try:
+    age = int(raw)
+    print(f"Double your age is {age * 2}")
+except ValueError:
+    print(f"'{raw}' is not a valid whole number.")
+'''
+
