@@ -143,4 +143,13 @@ try:
 except ValueError:
     print(f"'{raw}' is not a valid whole number.")
 '''
+s='python'
+print(s[0])
+print(s[5])
+print(s[-1])
+print(s[-6])
 
+s='programming'
+print(s[-6:])
+print(s[:-6])
+print(s[-6:-2])
