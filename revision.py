@@ -142,7 +142,7 @@ try:
     print(f"Double your age is {age * 2}")
 except ValueError:
     print(f"'{raw}' is not a valid whole number.")
-'''
+
 s='python'
 print(s[0])
 print(s[5])
@@ -153,3 +153,56 @@ s='programming'
 print(s[-6:])
 print(s[:-6])
 print(s[-6:-2])
+print(s[::2])
+print(s[::-1])
+msg='py'
+msg+='thon'
+print(msg)
+
+#foramting
+#1
+name="rohith"
+print(f"{name}")
+#2
+name,age='Asha',25
+print('{} is {}'.format(name,age))
+print('{0} is {1}. {0} studies well'.format(name,age))
+print('{n} is {a}'.format(n=name,a=age))
+#3
+print('%s is %d'%(name,age))# % used for formatting
+print("Pi is %.2f" % 3.14159)
+#raw string
+
+a='   Hello World   '
+print(a.strip())
+print(a.lower())
+print(a.upper())
+print('hello world'.title())
+print(a.swapcase())
+print('hello'.capitalize())
+
+s='banana'
+print(s.count('an'))
+print(s.find('z'))  #if 'z' not there returns -1
+print(s.rfind('a')) #checks from last
+print(s.find('a'))  #checks from first
+print(s.index('na'))  
+print(s.startswith('bana'))
+print('2024-01-15'.split('-'))
+print('-'.join(['2024','01','15']))
+print("Hello".replace("l", "L", 1)) 
+print('42'.isdigit())
+print('abc'.isalpha())
+print('abc123'.isalnum())
+
+age=int(input())
+status='adult' if age>=18 else 'minor'
+print(status)
+
+a=[1,2]
+b=[1,2]
+c=a
+print(a==b)
+print(a is b) #false
+print(a is c) #true
+'''
