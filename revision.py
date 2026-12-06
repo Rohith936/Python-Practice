@@ -206,3 +206,69 @@ print(a==b)
 print(a is b) #false
 print(a is c) #true
 '''
+#06_12_26.py ->operators, collections
+'''
+#Identity operators ->is, is not
+a=[1,2]
+b=[1,2]
+c=a
+print(a==b)
+print(a is b)
+print(c is a)
+#membership operators -> in, not in
+print(3 in [1,2,3])
+print('x' in 'text')
+print('a' not in 'xyz')
+
+#lists
+print(list(range(5)))
+print([0]*5)
+print([x*x for x in range(5)])
+print([[0]*3]*3)
+print([[0]*3 for _ in range(5)])
+lst=[10,20,30]
+lst.append(40)
+lst.insert(1,5)
+lst.extend([50,60])
+lst+=[70]
+print(lst)
+print(lst.index(40))
+print(lst.count(90))
+lst[1:3]=[2,3,4] #replacing the lst
+print(lst)
+lst.remove(60)
+x=lst.pop()  #removes last item and storing
+y=lst.pop(3) #pop using index and storing 
+del lst[0]  #deleting a item in list using index value
+print(lst)
+lst.clear()
+print(lst)
+#s[:] used for shallow copy
+nums=[3,1,4,1,5,9,2]
+nums.sort()
+nums.reverse()
+s=sorted(nums)
+words=['banana','kiwi',"apple", "fig"]
+words.sort(key=len)
+words.sort(key=str.lower)
+people = [("Asha", 30), ("Ravi", 25), ("Asha", 22)]
+people.sort(key=lambda t:(t[0],t[1]))
+print(people)
+students= [("C", 85), ("A", 90), ("B", 85)]
+students.sort(key=lambda s:(-s[-1],s[0]))
+print(students)
+labels=['even' if x%2==0 else 'odd' for x in range(5)]
+paris=[(i,j) for i in range(2) for j in range(2)]
+print(paris)
+a=[1,2,3]
+c=a.copy()
+c.append(9)
+print(a)
+def add(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+print(add(1))
+print(add(2))
+'''
