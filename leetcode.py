@@ -360,3 +360,7 @@ class Solution:
             if nums[i]<target and nums[i+1]>target:
                 return i+1
         return len(nums)
+from itertools import permutations
+class Solution:
+    def permute(self, nums: list[int]) -> list[list[int]]:
+        return list(permutations(nums))
