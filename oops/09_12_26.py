@@ -33,3 +33,16 @@ obj2=SalesEmployee(id, salary, sales)
 
 print(f'{obj1.id} {obj1.salary}')
 print(f'{obj1.id} {obj1.salary} {obj2.sales}')
+
+#class properties
+#@property decorator in py allows you to access method like a noraml variable
+#it is mainly used for encapsulation
+#@property converts method into an attribute linke interface, so we  access it without paranthesis
+# '_' underscore is used for the variable is used for internal use. please dont modify it from the outside of class
+class Circle:
+    def __init__(self,r):
+        self.r=r
+    @property
+    def area(self):
+        return round(3.14159*self.r**2,2)
+print(Circle(5).area)
