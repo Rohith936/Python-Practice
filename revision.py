@@ -296,4 +296,38 @@ _,score=('Asha',20)
 pairs=[('a',1),('b',2)]
 for name,num in pairs:
     print(name,num)
+
+t=(10,20,30,40,50)
+print(t[1])
+print(t[1:4])
+print(t+(50,))
+print(t*2)
+print(20 in t)
+print(t.count(20))
+print(t.index(30))
+print(t[:2]+(99,)+t[3:])
+
+grid={}
+grid[(0,0)]='start'
+grid[(2,3)]='goal'
+print(grid)
+bad=(1,[2,3])
+#hash(bad)
+#immutable means thry can apply in any types
+#tuples are applied in another types
+seen=set()
+print(seen)
+seen.add((3,4))
+print(seen)
+
+from collections import namedtuple
+Student=namedtuple('Student',['name','score','branch'])
+s=Student('Asha',92,'CSE')
+print(s.name)
+print(s.score)
+print(s[1])
+print(s._asdict)
+print(Student)
+print(s)
+s2=s._replace(score=95)
 '''
