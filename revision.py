@@ -272,3 +272,28 @@ def add(item, bucket=None):
 print(add(1))
 print(add(2))
 '''
+#09_12_26 -> tuples
+'''
+#tuples are immutable
+#tuples are hashable
+t=(1,2,3)
+t1=1,2,3  #paranthesis are optional
+empty=()
+not_a_tuple=(5) #this is just int
+single=(5,)
+from_iter=tuple([1,2,3])
+from_str=tuple('abc')
+
+import keyword
+print(keyword.kwlist) #total 35 keywords in python
+
+point=3,4
+x,y=point #unpack
+print(x,y)
+first,*middle,last=[1,2,4,5,7,9,8] #unpack
+print(first,middle,last)
+_,score=('Asha',20)
+pairs=[('a',1),('b',2)]
+for name,num in pairs:
+    print(name,num)
+'''
