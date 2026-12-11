@@ -331,3 +331,46 @@ print(Student)
 print(s)
 s2=s._replace(score=95)
 '''
+#sets
+#unordered,hashable and unique elements
+#time complexity to access any element i s o(1) because when we want want to search we directly access to an element because it has no order and no indexing
+'''
+s={1,2,3}
+s2=set()
+s3={}
+print(set([1,2,3]))
+print(set('hello'))
+not_a_set={}
+print(type({}))
+print(type(set()))
+
+s={1,2,3}
+s.add(4)
+s.add(2)
+s.update([5,6])
+print(s)
+s.remove(6)
+s.discard(9909)
+x=s.pop()
+print(s)
+s.clear()
+print(s)
+
+a={1,2,3,4}
+b={3,4,5,6}
+print(a|b) #union a.union(b)
+print(a&b) #a.intersection(b)
+print(a-b) #in a not in b
+print(a^b) #not common elements in a and b
+print({1,2}.issubset({1,2,3}))
+print({1,2,3}.issuperset({1,2})) #super set
+print({1,2}.isdisjoint({4,5}))
+
+from collections import Counter
+def is_anagram(a,b):
+    print(Counter(a))
+    print(Counter(b))
+    return Counter(a)==Counter(b)
+print(is_anagram('rohith','mohith'))
+print(is_anagram('listen','silent'))
+'''
