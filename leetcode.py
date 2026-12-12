@@ -364,3 +364,32 @@ from itertools import permutations
 class Solution:
     def permute(self, nums: list[int]) -> list[list[int]]:
         return list(permutations(nums))
+class NumArray:
+
+    def __init__(self, nums: list[int]):
+        self.nums=nums
+
+    def sumRange(self, left: int, right: int) -> int:
+        self.left=left
+        self.right=right
+        self.a=(sum(self.nums[self.left:self.right+1]))
+        return self.a
+
+# Your NumArray object will be instantiated and called as such:
+# obj = NumArray(nums)
+# param_1 = obj.sumRange(left,right)
+
+class Solution:
+    def isUgly(self, n: int) -> bool:
+        if n<=0:
+            return False
+        while n>1:
+            if n%2==0:
+                n//=2
+            elif n%3==0:
+                n//=3
+            elif n%5==0:
+                n//=5
+            else:
+                return False
+        return True
