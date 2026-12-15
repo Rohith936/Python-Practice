@@ -374,3 +374,40 @@ def is_anagram(a,b):
 print(is_anagram('rohith','mohith'))
 print(is_anagram('listen','silent'))
 '''
+#15_12_26.py -> sets, no indexes, no duplicates, we use discard to remove an elemennt and to add we use 'add'
+'''
+s={1,2,3}
+s2=set([1,2,3,4,3])
+s3=set('hello')
+empty=set()
+not_a_set={}
+print(type({}))
+print(type(set()))
+print(s,s2,s3)
+
+s={1,2,3}
+s.add(4)
+s.add(2)
+s.update([5,6])
+print(s)
+s.remove(6)
+s.discard(6)
+x=s.pop()  #fifo
+print(s)
+s.clear()
+print(s)
+
+#frozenset -> immutable, hashable
+fs=frozenset([1,2,3])
+groups={frozenset({1,2}):'pair A',frozenset({3,4}):'pair B'}
+print(groups)
+'''
+#dictionaries
+'''
+d={'name':'Asha','score':92}
+e=dict(name='Asha',score=92)
+f=dict([('a',1),('b',2)])
+g=dict(zip(['a','b','c'],[1,2,3]))
+h=dict.fromkeys(['a','b','c'],0)
+comp={k:k*k for k in range(4)}
+'''
