@@ -407,3 +407,16 @@ class NumArray:
 # Your NumArray object will be instantiated and called as such:
 # obj = NumArray(nums)
 # param_1 = obj.sumRange(left,right)
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        left=0
+        right=len(nums)-1
+        while left<=right:
+            middle=(left+right)//2
+            if nums[middle]==target:
+                return middle
+            elif target<nums[middle]:
+                right=middle-1
+            elif target>nums[middle]:
+                left=middle+1
+        return -1
