@@ -411,3 +411,101 @@ g=dict(zip(['a','b','c'],[1,2,3]))
 h=dict.fromkeys(['a','b','c'],0)
 comp={k:k*k for k in range(4)}
 '''
+#20_12_26.py ->dictionaries
+'''
+a=input()
+dic={}
+for i in a:
+    if i in dic:
+        dic[i]+=1
+    else:
+        dic[i]=1
+print(dic)
+
+d={'a':1}
+d['b']=2
+d['a']=99
+print(d)
+d.update({'c':3,'a':100})
+print(d)
+d.setdefault('d',4)
+d.setdefault('a',0) #set default means adding elements into dic, the thing is we cant manipulated existed key's value
+print(d)
+
+#delete
+d={'a':1,'b':2,'c':3}
+del d['a']
+v=d.pop('b') #here pop needs key to delete and returns values of it
+k,v=d.popitem() #popitem() delets the last inserted pair 
+print(k,v)
+d.clear() #empty the dict
+
+d={'a':1,'b':2,'c':3}
+print(list(d.keys()))
+print(sum(d.values()))
+print(max(d, key=d.get))
+for k in d:
+    print(k)
+for v in d.values():
+    print(v)
+for k,v in d.items():
+    print(k, "->", v)
+#lambda functions are used in the case of getting a thing through other thing taking a parameter
+
+#dict comprehensions
+squares={x:x*x for x in range(5)}
+inverted={v:k for k,v in {'a':1,'b':2}.items()}
+from_two={k:v for k,v in zip('abc',[1,2,3])}
+filtered = {k: v for k, v in squares.items() if v % 2 == 0}
+
+#Merging and nesting
+a={'x':1,'y':10}
+b={'y':9,'z':3}
+merged={**a,**b}
+print(merged)
+print(a|b)
+a|=b
+print(a)
+records={
+    'Asha':{'math':92,'cs':88},
+    'Ravi':{'math':75,'cs':95}
+}
+print(records['Asha']['cs'])
+records['Ravi']['math']=80
+print(records)
+
+#defaultdict
+#it automatically assigns a default value to a key when that key does not exist
+from collections import defaultdict
+d=defaultdict(int)
+d['apple']=10
+print(d['banana']) #it not gives error, it returns ZERO
+#Because int() returns 0. So defaultdict(int) automatically assigns 0 to a new key.
+d['tomato']='2'
+print(d)
+
+from collections import defaultdict
+d=defaultdict(int)
+d['a']+=1
+d['b']+=1
+d['a']+=1
+print(d)
+
+from collections import defaultdict
+d=defaultdict(list)
+print(d)
+d['fruits'].append('apple')
+d['fruits'].append('banana')
+d['vegitables'].append('carrot')
+print(d)
+
+from collections import defaultdict
+d=defaultdict(set)
+d['a'].add(10)
+d['a'].add(20)
+d['a'].add(10)
+d['b'].add(30)
+d['c']
+print(d)
+#Counter as 'from collections import Counter'
+'''
