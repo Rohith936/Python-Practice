@@ -202,3 +202,85 @@ class ContactEmployee(Employee):
 PermanentEmployee('Rohith').calculate_salary(leaves=5)
 ContactEmployee('Karthik').calculate_salary(working_days=53)
 '''
+#13
+'''
+from abc import ABC,abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+class Circle(Shape):
+    def calculate_area(self,r):
+        self.r=r
+        print(3.14*(self.r**2))
+class Rectangle(Shape):
+    def calculate_area(self,l,b):
+        self.l=l
+        self.b=b
+        print(self.l*self.b)
+class Triangle(Shape):
+    def calculate_area(self,b,h):
+        self.b=b
+        self.h=h
+        print(0.5*self.b*self.h)
+Triangle().calculate_area(5,6)
+Rectangle().calculate_area(5,6)
+Circle().calculate_area(9)
+'''
+#14
+'''
+from abc import ABC,abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def process_payment(self,amount):
+        pass
+    @abstractmethod
+    def refund(self,amount):
+        pass
+class UPI(Payment):
+    def process_payment(self,amount):
+        print('processed payment',amount)
+    def refund(self,amount):
+        print('refunded amount',amount)
+class CreditCard(Payment):
+    def process_payment(self,amount):
+        print('processed payment',amount)
+    def refund(self,amount):
+        print('refunded amount',amount)
+class DebitCard(Payment):
+    def process_payment(self,amount):
+        print('processed payment',amount)
+    def refund(self,amount):
+        print('refunded amount',amount)
+obj=UPI()
+obj.process_payment(10000)
+obj.refund(4321)
+
+obj=CreditCard()
+obj.process_payment(100000)
+obj.refund(54321)
+
+obj=DebitCard()
+obj.process_payment(1000000)
+obj.refund(654321)
+'''
+#15
+'''
+from abc import ABC,abstractmethod
+class Notification(ABC):
+    @abstractmethod
+    def send_notification(self):
+        pass
+class EmailNotification(Notification):
+    def send_notification(self):
+        print('Email notification sended')
+class SMSNotification(Notification):
+    def send_notification(self):
+        print('SMS notification sended')
+class PushNotification(Notification):
+    def send_notification(self):
+        print('pushed notification')
+EmailNotification().send_notification()
+SMSNotification().send_notification()
+PushNotification().send_notification()
+'''
