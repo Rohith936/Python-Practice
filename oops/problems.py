@@ -284,3 +284,177 @@ EmailNotification().send_notification()
 SMSNotification().send_notification()
 PushNotification().send_notification()
 '''
+#16
+'''
+class BankAccount:
+    def __init__(self,balance):
+        self.__balance=balance
+    def deposit(self,amount):
+        self.__balance+=amount
+    def withdraw(self,amount):
+        if amount>self.__balance:
+            raise ValueError('amount exceeded balance')
+        self.__balance-=amount
+        return self.__balance
+obj=BankAccount(100000)
+obj.deposit(2000)
+print(obj.withdraw(5000))
+
+obj = BankAccount(10000)
+print(obj.withdraw(-2000))
+print(obj.withdraw(1000))
+'''
+#17
+'''
+class Student:
+    def __init__(self,marks):
+        if not 0<=marks<=100:
+            raise ValueError('marks should be in range of 0 to 100')
+        self.__marks=marks
+    def get_marks(self):
+        return self.__marks
+    def set_marks(self,m):
+        if not 0<=m<=100:
+            raise ValueError('marks should be in range of 0 to 100')
+        self.__marks=m
+obj=Student(16)
+print(obj.get_marks())
+obj.set_marks(95)
+print(obj.get_marks())
+'''
+#18
+'''
+class Employee:
+    def __init__(self,salary):
+        if salary<0:
+            raise ValueError('Salary cant be negative')
+        self.__salary=salary
+    def get_sal(self):
+        return self.__salary
+    def set_sal(self,s):
+        if s<0:
+            raise ValueError('Salary cant be negative')
+        self.__salary=s
+        
+obj=Employee(100000)
+print(obj.get_sal())
+obj.set_sal(110000)
+print(obj.get_sal())
+'''
+#19
+'''
+class ATM:
+    def __init__(self,pin,balance):
+        self.__pin=pin
+        if balance<0:
+            raise ValueError('amount shoulsd be positive')
+        self.__balance=balance
+    def withdrawal(self,pin,amount):
+        if self.__pin != pin:
+            raise ValueError('Incorrect pin!!!')
+        if amount>self.__balance or amount<=0:
+            raise ValueError(f'{amount} -> This much of amount is not present in act (or) you may entered invalid amt')
+        self.__balance-=amount
+    def get_bal(self):
+        return self.__balance
+obj=ATM(2003,100000)
+print(obj.get_bal())
+obj.withdrawal(2003,2000)
+print(obj.get_bal())
+obj.withdrawal(2003,-2000)
+'''
+#20
+'''
+class Product:
+    def __init__(self,price,quantity):
+        self.__price=price
+        self.__quantity=quantity
+    def update(self,q):
+        if self.__quantity + q < 0:
+            raise ValueError('Stock not avilable')
+        self.__quantity+=q
+    def inventory_val(self):
+        return self.__price*self.__quantity
+obj=Product(200,500)
+print(obj.inventory_val())
+obj.update(-200)
+print(obj.inventory_val())
+'''
+#21
+'''
+class Payment:
+    def pay(self):
+        print('Payment class')
+class UPI(Payment):
+    def pay(self):
+        print('payment through UPI')
+class CreditCard(Payment):
+    def pay(self):
+        print('payment through Credit card')
+class NetBanking(Payment):
+    def pay(self):
+        print('payment through Net banking')
+obj1=UPI()
+obj2=CreditCard()
+obj3=NetBanking()
+obj1.pay()
+obj2.pay()
+obj3.pay()
+Payment().pay()
+'''
+#22
+'''
+class Circle:
+    def area(self,r):
+        return 3.14*(r**2)
+class Rectangle:
+    def area(self,l,b):
+        return l*b
+class Triangle:
+    def area(self,b,h):
+        return 0.5*b*h
+print(Circle().area(5),Rectangle().area(5,6),Triangle().area())
+'''
+#23
+'''
+class Distance:
+    def __init__(self,meters):
+        self.meters=meters
+    def __add__(self,other):
+        return self.meters+other.meters
+obj1=Distance(100)
+obj2=Distance(150)
+print(obj1+obj2)
+'''
+#24
+'''
+class Calculator:
+    def add(self,*args):
+        return sum(args)
+print(Calculator().add(2,3,4,5))
+print(Calculator().add(6,5,4))
+'''
+#25
+#ducktyping -> calling the objets trough the function
+'''
+class Car:
+    def start(self):
+        print('starting car')
+class Bike:
+    def start(self):
+        print('starting bike')
+class Airplane:
+    def start(self):
+        print('starting airplane')
+def fun():
+    Car().start()
+    Bike().start()
+    Airplane().start()
+fun()
+
+def fun(obj):
+    obj.start()
+fun(Car())
+fun(Bike())
+fun(Airplane())
+'''
