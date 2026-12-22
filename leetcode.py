@@ -420,3 +420,6 @@ class Solution:
             elif target>nums[middle]:
                 left=middle+1
         return -1
+class Solution:
+    def toHex(self, num: int) -> str:
+        return hex(num)[2:]
