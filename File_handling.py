@@ -66,3 +66,72 @@ else:
 import os
 os.rmdir('hello') #rmdir() -> it is used for deleting folder
 '''
+#25_12_26.py
+'''
+with open('data.txt','w',encoding='utf-8') as f:
+    f.write('Hello rohith chowdary ')
+
+import time
+time.sleep(7)
+print('hello from program')
+
+name=input()
+with open('a1.txt','w',encoding='utf-8') as f:
+    f.write(name)
+
+#working with csv------------------------------
+import csv
+with open('students.csv','a',newline='') as file:
+    write=csv.writer(file)
+    write.writerow(['sai','40','cyber'])
+    write.writerow(['krish','34','ds'])
+#in csv module, we have two types of objects writer and reader
+#they are used to write and read data from csv files
+# writer object is used to write data to csv files
+# reader object is used to read data from csv files
+with open('students.csv','r') as file:
+    print(csv.reader(file))
+    print(file.read())
+
+import csv
+with open('example.csv','w',newline='') as f:
+    writer=csv.writer(f)
+    writer.writerow(['rohith','35','python'])
+    writer.writerow(['shiva','34','cs'])
+#here we use writerow for writing into csv file, in the form of list and it is converted in csv
+
+import json
+student={
+    'name':'ram',
+    'age':20
+}
+with open('stud.json','w') as stud:
+    json.dump(student,stud)
+with open('stud.json','a') as stud:
+    json.dump({'name':'rohith'},stud)
+'''
+#r	Read a file
+#w	Write to a file (overwrites existing content)
+#a	Append data at the end
+#x	Create a new file; error if it exists
+#r+	Read and write
+#w+	Write and read (overwrites existing content)
+#a+	Append and read
+#rb	Read binary data
+#wb	Write binary data
+'''
+with open('data.txt','r') as f:
+    content=f.read()
+    words=content.split()
+    print(len(words))
+with open('copy.txt','w') as f:
+    f.write(content)
+
+with open('data.txt','r') as f:
+    content=f.read()
+    words=content.split()
+long=max(words,key=len)
+print(long)
+'''
+#Why do we use encoding="utf-8"?
+#Computers store text as bytes. UTF-8 tells Python how to convert between bytes and characters.
